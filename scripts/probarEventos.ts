@@ -9,7 +9,7 @@ const events = buildStrumEvents(
     { chord: CHORDS.Am, bars: 2 },
     { chord: CHORDS.F, bars: 1 },
   ],
-  STRUM_PATTERNS.pop,
+  STRUM_PATTERNS.basic,
   100,
 );
 events.forEach((e) => console.log(`${e.timeMs} ms  ${e.chord.name}  ${e.direction}`));
