@@ -47,3 +47,9 @@ export interface Project {
   bpm: number;
   tracks: Track[];
 }
+
+// Una pulsación grabada: qué sonido y en qué momento
+export interface PerformanceEvent {
+  timeMs: number;
+  soundId: string;
+}

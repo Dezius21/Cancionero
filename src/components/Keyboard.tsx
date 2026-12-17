@@ -1,16 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import { SoundPool } from '../audio/soundPool';
 import { KEYBOARD_NOTES } from '../music/keyboardNotes';
 
-// Una tecla: suena en cuanto el dedo la toca
 function Key({ label, onDown }: { label: string; onDown: () => void }) {
   const [pressed, setPressed] = useState(false);
 
   const gesture = Gesture.Tap()
-    .runOnJS(true) // las funciones se ejecutan en JavaScript normal
-    .maxDuration(60000) // que no se cancele si mantienes el dedo
+    .runOnJS(true)
+    .maxDuration(60000)
     .onBegin(() => {
       setPressed(true);
       onDown();
@@ -26,17 +24,12 @@ function Key({ label, onDown }: { label: string; onDown: () => void }) {
   );
 }
 
-export function Keyboard() {
-  const pools = useMemo(
-    () => KEYBOARD_NOTES.map((note) => new SoundPool(note.source, 3)),
-    [],
-  );
-  useEffect(() => () => pools.forEach((p) => p.release()), [pools]);
-
+// Ya no suena nada por sí mismo: avisa de qué nota se ha pulsado
+export function Keyboard({ onNoteDown }: { onNoteDown: (name: string) => void }) {
   return (
     <View style={styles.row}>
-      {KEYBOARD_NOTES.map((note, i) => (
-        <Key key={note.name} label={note.name} onDown={() => pools[i].play()} />
+      {KEYBOARD_NOTES.map((note) => (
+        <Key key={note.name} label={note.name} onDown={() => onNoteDown(note.name)} />
       ))}
     </View>
   );

@@ -1,10 +1,5 @@
 import { useState } from 'react';
-import {
-  AudioModule,
-  RecordingPresets,
-  setAudioModeAsync,
-  useAudioRecorder,
-} from 'expo-audio';
+import { AudioModule, RecordingPresets, setAudioModeAsync,useAudioRecorder } from 'expo-audio';
 
 /**
  * Hook para grabar con el micrófono.
